@@ -814,7 +814,7 @@
       '<p class="muted">All the study material. <b>Talking version</b>: open it in the browser and tap any blue Swedish text to hear it. <b>PDF</b>: download or print.</p>' +
       M.map(function (m) {
         return '<div class="card"><b style="font-size:18px">' + m.icon + ' ' + esc(m.title) + '</b><div class="muted small">' + esc(m.desc) + ' · ' + m.pages + ' pages</div>' +
-          '<div class="row" style="margin-top:10px"><a class="btn primary" href="' + m.html + '" target="_blank" rel="noopener">🔊 Talking version</a><a class="btn" href="' + m.pdf + '" target="_blank" rel="noopener" download>⬇ PDF</a></div></div>';
+          '<div class="row" style="margin-top:10px">' + (m.html ? '<a class="btn primary" href="' + m.html + '" target="_blank" rel="noopener">🔊 Talking version</a><a class="btn" href="' + m.pdf + '" target="_blank" rel="noopener" download>⬇ PDF</a>' : '<a class="btn primary" href="' + m.pdf + '" target="_blank" rel="noopener">📖 Open PDF</a><a class="btn" href="' + m.pdf + '" download>⬇ Download</a>') + '</div></div>';
       }).join(''));
     $('#back').onclick = function () { go(''); };
   }
